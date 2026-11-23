@@ -27,8 +27,8 @@ int getInt();
  */
 int main()
 {
-    const int number1 = getNumber();
-    const int number2 = getNumber();
+    int number1 = getNumber();
+    int number2 = getNumber();
 
     checkAverage(number1, number2);
 
