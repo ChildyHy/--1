@@ -23,14 +23,26 @@ double getDouble();
 int main()
 {
     printf("Введите начало интервала (2):\n");
-    double beginnig = getDouble();
+    double beginning = getDouble();
     printf("Введите конец интервала (3):\n");
     double end = getDouble();
     printf("Введите шаг интервала (0.1):\n");
     double step = getDouble();
 
+    if (step <= 0)
+    {
+        printf("Ошибка: шаг должен быть больше нуля.\n");
+        return 1;
+    }
+
+    if (beginning > end)
+    {
+        printf("Ошибка: начало интервала больше конца.\n");
+        return 1;
+    }
+
     printf("x\t\t\tY\n");
-    for (double x = beginnig; x <= end + 10 * DBL_EPSILON; x += step)
+    for (double x = beginning; x <= end + 10 * DBL_EPSILON; x += step)
     {
         if (x < 0)
         {
